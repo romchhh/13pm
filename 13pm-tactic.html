@@ -1,0 +1,2489 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>13PM — Tactical Clothing UA</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f7f6f2;
+    --bg-elevated: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f0f1ec;
+    --ink: #1a1f14;
+    --ink-soft: #3d4532;
+    --muted: #6b7360;
+    --border: #e4e6de;
+    --border-light: #d8dbd0;
+    --olive: #4a5c32;
+    --olive-dark: #3a4a28;
+    --olive-mid: #5c6b3a;
+    --olive-pale: #e8ede0;
+    --olive-soft: rgba(74,92,50,0.1);
+    --gold: #a8956a;
+    --header-dark: #2a2f24;
+    --hero-overlay: linear-gradient(105deg, rgba(8,9,7,0.92) 0%, rgba(8,9,7,0.55) 45%, rgba(8,9,7,0.25) 100%);
+    --radius: 12px;
+    --radius-lg: 18px;
+    --radius-pill: 999px;
+    --font: 'Montserrat', sans-serif;
+    --topbar-h: 36px;
+    --header-h: 72px;
+    --sidebar-w: 260px;
+    --hero-h: min(88vh, 720px);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .icon {
+    width: 18px;
+    height: 18px;
+    stroke-width: 2;
+    flex-shrink: 0;
+  }
+  .icon-sm { width: 16px; height: 16px; }
+  .icon-lg { width: 22px; height: 22px; }
+
+  /* ===== TOP BAR ===== */
+  .topbar {
+    background: var(--header-dark);
+    color: rgba(255,255,255,0.75);
+    height: var(--topbar-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .topbar-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .topbar-links a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .topbar-links a:hover { color: #fff; }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .online-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #9cb87a;
+    font-weight: 600;
+  }
+
+  .online-dot {
+    width: 7px;
+    height: 7px;
+    background: #7cb356;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(124,179,86,0.25);
+  }
+
+  .lang-switch {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .lang-btn {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.5);
+    font-family: var(--font);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+
+  .lang-btn.active {
+    color: #fff;
+    background: rgba(255,255,255,0.12);
+  }
+
+  /* ===== MAIN HEADER ===== */
+  .site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    padding: 0 1.5rem;
+    gap: 1.25rem;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 16px rgba(30,36,24,0.04);
+  }
+
+  .btn-categories {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--olive-dark);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: var(--radius);
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+
+  .btn-categories:hover { background: var(--olive); }
+
+  .search-wrap {
+    flex: 1;
+    max-width: 420px;
+    position: relative;
+  }
+
+  .search-wrap input {
+    width: 100%;
+    padding: 11px 16px 11px 44px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    font-family: var(--font);
+    font-size: 13px;
+    background: var(--bg);
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .search-wrap input:focus {
+    border-color: var(--olive-mid);
+    box-shadow: 0 0 0 3px var(--olive-soft);
+  }
+
+  .search-wrap .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .header-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .header-logo {
+    order: -1;
+    margin-right: 0.25rem;
+  }
+
+  .header-logo img,
+  .header-logo svg {
+    width: 52px;
+    height: 52px;
+    display: block;
+    border-radius: 10px;
+    transition: transform 0.25s;
+  }
+
+  .header-logo:hover img,
+  .header-logo:hover svg { transform: scale(1.04); }
+
+  .header-logo-text {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--olive);
+    line-height: 1;
+  }
+
+  .header-contact {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink-soft);
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .header-contact a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+  }
+
+  .header-icon-btn {
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--ink-soft);
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .header-icon-btn:hover {
+    border-color: var(--olive-mid);
+    color: var(--olive);
+    background: var(--olive-pale);
+  }
+
+  .cart-count {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    min-width: 18px;
+    height: 18px;
+    background: var(--olive);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: var(--radius-pill);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--surface);
+  }
+
+  /* ===== PAGES ===== */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ===== HOME LAYOUT ===== */
+  .home-layout {
+    display: flex;
+    max-width: 1440px;
+    margin: 0 auto;
+    min-height: calc(100vh - var(--topbar-h) - var(--header-h));
+  }
+
+  .sidebar {
+    width: var(--sidebar-w);
+    flex-shrink: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 1rem 0;
+  }
+
+  .sidebar-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0 1.25rem 0.75rem;
+  }
+
+  .sidebar-nav { list-style: none; }
+
+  .sidebar-item a,
+  .sidebar-item button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 11px 1.25rem;
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 500;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+  }
+
+  .sidebar-item a:hover,
+  .sidebar-item button:hover {
+    background: var(--olive-pale);
+    color: var(--olive);
+  }
+
+  .sidebar-item .item-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--olive-pale);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--olive);
+  }
+
+  .sidebar-item .chevron {
+    margin-left: auto;
+    color: var(--muted);
+    opacity: 0.5;
+  }
+
+  .home-main {
+    flex: 1;
+    padding: 1.25rem;
+    min-width: 0;
+  }
+
+  /* ===== HERO SECTION ===== */
+  .hero-section {
+    position: relative;
+    width: 100%;
+    min-height: var(--hero-h);
+    display: flex;
+    align-items: center;
+    overflow: visible;
+    background: #080907;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 72% 100%;
+    display: block;
+    z-index: 0;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--hero-overlay);
+  }
+
+  .hero-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 20% 50%, rgba(74,92,50,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 4rem clamp(1.5rem, 5vw, 4rem);
+    width: 100%;
+  }
+
+  .hero-content { max-width: 580px; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(107,125,74,0.15);
+    border: 1px solid rgba(107,125,74,0.35);
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #b8c99a;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-badge-dot {
+    width: 6px;
+    height: 6px;
+    background: #9cb87a;
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(156,184,122,0.6);
+  }
+
+  .hero-title {
+    font-size: clamp(2.25rem, 5.5vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.5px;
+    color: #fff;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .hero-title span {
+    display: block;
+    background: linear-gradient(135deg, #eef0e8 0%, #9cb87a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-desc {
+    font-size: clamp(14px, 1.8vw, 16px);
+    color: rgba(238,240,232,0.75);
+    line-height: 1.65;
+    font-weight: 400;
+    margin-bottom: 2rem;
+    max-width: 480px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .hero-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 28px;
+    background: linear-gradient(135deg, var(--olive) 0%, var(--olive-dark) 100%);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-pill);
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 32px rgba(74,92,50,0.4);
+  }
+
+  .hero-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(74,92,50,0.5);
+  }
+
+  .hero-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 24px;
+    background: rgba(255,255,255,0.06);
+    color: var(--ink-soft);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius-pill);
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .hero-btn-ghost:hover {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    border-color: rgba(255,255,255,0.2);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .hero-stat strong {
+    display: block;
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .hero-stat span {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-top: 4px;
+    display: block;
+  }
+
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: rgba(255,255,255,0.35);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: heroBounce 2s ease-in-out infinite;
+  }
+
+  @keyframes heroBounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* Promo grid */
+  .promo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .promo-card {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .promo-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(30,36,24,0.12);
+  }
+
+  .promo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .promo-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 30%, rgba(26,31,20,0.75) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.25rem;
+    color: #fff;
+  }
+
+  .promo-card-overlay h3 {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 0.35rem;
+  }
+
+  .promo-card-overlay span {
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0.8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .promo-card--olive { background: var(--olive-pale); }
+  .promo-card--olive .promo-card-overlay {
+    background: linear-gradient(180deg, transparent 20%, rgba(74,92,50,0.85) 100%);
+  }
+
+  /* Products section */
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+
+  .section-head h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .section-head a {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--olive);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .section-head a:hover { text-decoration: underline; }
+
+  .products-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .shop-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+  }
+
+  .shop-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 36px rgba(30,36,24,0.1);
+  }
+
+  .shop-card-img {
+    aspect-ratio: 1;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    position: relative;
+  }
+
+  .shop-card-img img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.4s;
+  }
+
+  .shop-card:hover .shop-card-img img { transform: scale(1.04); }
+
+  .discount-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 48px;
+    height: 48px;
+    background: var(--olive);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.1;
+    text-align: center;
+    z-index: 2;
+  }
+
+  .card-actions {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 2;
+  }
+
+  .card-action-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--muted);
+    transition: all 0.2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .card-action-btn:hover {
+    color: var(--olive);
+    border-color: var(--olive-mid);
+    background: var(--olive-pale);
+  }
+
+  .shop-card-body {
+    padding: 1rem 1.15rem 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .shop-card-line {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--olive-mid);
+    margin-bottom: 4px;
+  }
+
+  .shop-card-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.35;
+  }
+
+  .shop-card-price {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .shop-card-price .old {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: line-through;
+    font-weight: 500;
+    margin-left: 8px;
+  }
+
+  /* ===== CATALOG PAGE ===== */
+  .inner-page {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  .catalog-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .catalog-header h1 {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .catalog-sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+  .catalog-filters {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    background: var(--surface);
+    padding: 6px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+  }
+
+  .filter-chip {
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    padding: 10px 18px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-chip.active,
+  .filter-chip:hover {
+    background: var(--olive);
+    color: #fff;
+  }
+
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  /* ===== PRODUCT PAGE ===== */
+  .product-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .breadcrumb-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .breadcrumb-back:hover { color: var(--olive); border-color: var(--olive-mid); }
+
+  .product-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .product-gallery {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    position: sticky;
+    top: calc(var(--header-h) + var(--topbar-h) + 1rem);
+  }
+
+  .gallery-main {
+    aspect-ratio: 1;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  .gallery-main img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  .gallery-thumbs {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+  }
+
+  .gallery-thumb {
+    flex: 1;
+    aspect-ratio: 1;
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    opacity: 0.6;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    transition: all 0.2s;
+  }
+
+  .gallery-thumb.active,
+  .gallery-thumb:hover {
+    opacity: 1;
+    border-color: var(--olive);
+  }
+
+  .gallery-thumb img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  .product-info {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    padding: 2rem;
+  }
+
+  .product-availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--olive);
+    background: var(--olive-pale);
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    margin-bottom: 1rem;
+  }
+
+  .availability-dot {
+    width: 7px;
+    height: 7px;
+    background: #7cb356;
+    border-radius: 50%;
+  }
+
+  .product-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+    line-height: 1.15;
+  }
+
+  .product-price-main {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 1.75rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .product-price-main .sale-price { color: var(--olive); }
+  .product-price-main .original {
+    font-size: 18px;
+    color: var(--muted);
+    text-decoration: line-through;
+    font-weight: 500;
+  }
+  .product-price-main .pct {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--olive);
+    background: var(--olive-pale);
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+  }
+
+  .option-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .option-group { margin-bottom: 1.5rem; }
+
+  .size-grid { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .size-btn {
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 600;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 10px 18px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: all 0.2s;
+    min-width: 52px;
+  }
+
+  .size-btn.active {
+    background: var(--olive);
+    color: #fff;
+    border-color: var(--olive);
+  }
+
+  .size-btn:hover:not(.active) {
+    border-color: var(--olive-mid);
+    color: var(--olive);
+  }
+
+  .color-grid { display: flex; gap: 10px; }
+
+  .color-swatch {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .color-swatch.active {
+    border-color: var(--olive);
+    box-shadow: 0 0 0 3px var(--olive-soft);
+  }
+
+  .color-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  .cta-row { display: flex; gap: 10px; margin-top: 1.75rem; flex-wrap: wrap; }
+  .cta-row .btn-add-cart { flex: 0 1 auto; min-width: 140px; }
+  .cta-row .btn-buy-now { flex: 1; min-width: 140px; }
+
+  .btn-add-cart {
+    flex: 1;
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: var(--olive);
+    color: #fff;
+    border: none;
+    padding: 16px 24px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-add-cart:hover {
+    background: var(--olive-dark);
+    transform: translateY(-1px);
+  }
+
+  .btn-wishlist {
+    width: 52px;
+    height: 52px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  .btn-wishlist:hover { color: var(--olive); border-color: var(--olive-mid); }
+
+  .military-banner {
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    background: linear-gradient(135deg, var(--olive-pale), #f0ebe0);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .military-banner .banner-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--surface);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--olive);
+    flex-shrink: 0;
+  }
+
+  .military-banner strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--olive);
+    margin-bottom: 2px;
+  }
+
+  .military-banner p {
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.45;
+  }
+
+  .product-meta { margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    gap: 1rem;
+  }
+
+  .meta-row:last-child { border-bottom: none; }
+
+  .meta-key {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+  }
+
+  .meta-val { color: var(--ink-soft); font-weight: 500; text-align: right; }
+
+  /* Catalog layout + filters */
+  .catalog-layout {
+    display: flex;
+    gap: 1.5rem;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+    align-items: flex-start;
+  }
+
+  .filter-panel {
+    width: 240px;
+    flex-shrink: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    position: sticky;
+    top: calc(var(--header-h) + var(--topbar-h) + 1rem);
+  }
+
+  .filter-panel h3 {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .filter-panel h3:first-child { margin-top: 0; }
+
+  .filter-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+    cursor: pointer;
+  }
+
+  .filter-option input { accent-color: var(--olive); }
+
+  .catalog-main { flex: 1; min-width: 0; }
+
+  .catalog-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+  }
+
+  .category-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .sort-select {
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .btn-filters-toggle {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-filters-toggle:hover,
+  #page-catalog.filters-open .btn-filters-toggle {
+    border-color: var(--olive-mid);
+    color: var(--olive);
+    background: var(--olive-pale);
+  }
+
+  .catalog-toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .filters-backdrop {
+    display: none;
+  }
+
+  .product-desc-block {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+  }
+
+  .similar-section {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .similar-section h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+  }
+
+  .similar-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  .btn-buy-now {
+    flex: 1;
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    padding: 16px 24px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-buy-now:hover { background: var(--olive-dark); }
+
+  /* Cart */
+  .cart-layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  .cart-item {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    margin-bottom: 0.75rem;
+    align-items: center;
+  }
+
+  .cart-item img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 4px;
+  }
+
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+  .cart-item-meta { font-size: 12px; color: var(--muted); }
+
+  .cart-item-remove {
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 8px;
+  }
+
+  .cart-item-remove:hover { color: #c44; }
+
+  .checkout-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    position: sticky;
+    top: calc(var(--header-h) + var(--topbar-h) + 1rem);
+  }
+
+  .checkout-card h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+  }
+
+  .form-field {
+    margin-bottom: 1rem;
+  }
+
+  .form-field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .form-field input,
+  .form-field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-family: var(--font);
+    font-size: 14px;
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  .form-field textarea { min-height: 80px; resize: vertical; }
+
+  .cart-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+    font-weight: 800;
+    margin: 1.25rem 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .btn-checkout {
+    width: 100%;
+    padding: 16px;
+    background: var(--olive);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-pill);
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+  }
+
+  .btn-checkout:hover { background: var(--olive-dark); }
+
+  .cart-empty {
+    text-align: center;
+    padding: 3rem;
+    color: var(--muted);
+  }
+
+  /* Static pages */
+  .static-page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+
+  .static-page h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 1rem;
+  }
+
+  .static-page p,
+  .static-page li {
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .static-page ul { padding-left: 1.25rem; }
+
+  .info-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+  }
+
+  .info-card strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--olive);
+  }
+
+  .info-card span { font-size: 13px; color: var(--muted); }
+
+  /* Footer */
+  .site-footer {
+    background: var(--header-dark);
+    color: rgba(255,255,255,0.7);
+    padding: 2.5rem 1.5rem 1.5rem;
+    margin-top: 0;
+  }
+
+  .footer-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .footer-logo svg,
+  .footer-logo img { width: 64px; height: 64px; border-radius: 12px; }
+
+  .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .footer-nav a {
+    color: inherit;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .footer-nav a:hover { color: #fff; }
+
+  .footer-copy {
+    max-width: 1440px;
+    margin: 2rem auto 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 12px;
+    text-align: center;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .order-success {
+    display: none;
+    background: var(--olive-pale);
+    border: 1px solid var(--olive-mid);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    text-align: center;
+    margin-top: 1rem;
+  }
+
+  .order-success.visible { display: block; }
+
+  /* Hide header elements on inner pages if needed */
+  .page-catalog .home-layout,
+  .page-product .home-layout { display: none; }
+
+  @media (max-width: 1100px) {
+    .promo-grid { grid-template-columns: repeat(2, 1fr); }
+    .products-row { grid-template-columns: repeat(2, 1fr); }
+    .catalog-grid { grid-template-columns: repeat(2, 1fr); }
+    .similar-grid { grid-template-columns: repeat(2, 1fr); }
+    .cart-layout { grid-template-columns: 1fr; }
+    .info-cards { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; text-align: center; }
+    .footer-nav { justify-content: center; }
+  }
+
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .header-contact { display: none; }
+    .product-layout { grid-template-columns: 1fr; }
+    .product-gallery { position: static; }
+    .hero-bg { object-position: center center; }
+    .hero-inner {
+      text-align: center;
+      padding-top: 3rem;
+      padding-bottom: 5rem;
+    }
+    .hero-content { max-width: none; margin: 0 auto; }
+    .hero-desc { margin-left: auto; margin-right: auto; }
+    .hero-actions { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .hero-scroll-hint { display: none; }
+    .catalog-layout { flex-direction: column; }
+    .btn-filters-toggle { display: inline-flex; }
+    .filter-panel {
+      display: block;
+      position: fixed;
+      top: calc(var(--topbar-h) + var(--header-h));
+      left: 0;
+      bottom: 0;
+      width: min(300px, 88vw);
+      z-index: 45;
+      border-radius: 0;
+      border-left: none;
+      border-top: none;
+      border-bottom: none;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+      overflow-y: auto;
+      margin: 0;
+    }
+    #page-catalog.filters-open .filter-panel { transform: translateX(0); }
+    .filters-backdrop {
+      display: block;
+      position: fixed;
+      inset: 0;
+      background: rgba(26,31,20,0.45);
+      z-index: 44;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s, visibility 0.3s;
+    }
+    #page-catalog.filters-open .filters-backdrop {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .topbar-links { display: none; }
+    .btn-categories span { display: none; }
+    .promo-grid { grid-template-columns: 1fr 1fr; }
+    .products-row,
+    .catalog-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+    .hero-stat strong { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <ul class="topbar-links">
+    <li><a href="#" onclick="showPage('home'); return false;">Головна</a></li>
+    <li><a href="#" onclick="showPage('about'); return false;">Про нас</a></li>
+    <li><a href="#" onclick="showPage('delivery'); return false;">Доставка</a></li>
+    <li><a href="#" onclick="showPage('delivery'); return false;">Оплата</a></li>
+    <li><a href="#" onclick="showPage('contacts'); return false;">Контакти</a></li>
+  </ul>
+  <div class="topbar-right">
+    <div class="online-status">
+      <span class="online-dot"></span>
+      Ми онлайн
+    </div>
+    <div class="lang-switch">
+      <button class="lang-btn active">UA</button>
+      <button class="lang-btn">EN</button>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <a class="header-logo" href="#" onclick="showPage('home'); return false;" aria-label="13PM — на головну">
+    <img src="13pm.svg" alt="13PM">
+  </a>
+
+  <button class="btn-categories" type="button" onclick="showPage('catalog')">
+    <i data-lucide="layout-grid"></i>
+    <span>Категорії</span>
+  </button>
+
+  <div class="search-wrap">
+    <i data-lucide="search" class="search-icon icon"></i>
+    <input type="search" id="global-search" placeholder="Пошук товарів…" aria-label="Пошук" oninput="handleSearch(this.value)">
+  </div>
+
+  <div class="header-contact">
+    <i data-lucide="phone" class="icon icon-sm"></i>
+    <a href="tel:+380000000000">+38 (000) 000-00-00</a>
+  </div>
+
+  <div class="header-actions">
+    <button class="header-icon-btn" type="button" aria-label="Профіль">
+      <i data-lucide="user"></i>
+    </button>
+    <button class="header-icon-btn" type="button" aria-label="Обране">
+      <i data-lucide="heart"></i>
+    </button>
+    <button class="header-icon-btn" type="button" aria-label="Кошик" onclick="showPage('cart')">
+      <i data-lucide="shopping-cart"></i>
+      <span class="cart-count">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- ===== HOME ===== -->
+<div id="page-home" class="page active">
+
+  <section class="hero-section" aria-label="Головний банер">
+    <img class="hero-bg" src="Gemini_Generated_Image_5oxqcg5oxqcg5oxq.png" alt="Тактичний одяг 13PM">
+    <div class="hero-overlay"></div>
+    <div class="hero-grain"></div>
+    <div class="hero-inner">
+      <div class="hero-content">
+
+        <h1 class="hero-title">
+          <span>Сьогодні.</span>
+          Завтра. Завжди.
+        </h1>
+        <p class="hero-desc">
+          Тактичний одіг ALPHA · BRAVO · DELTA — розроблено для дії.
+          Надійність, комфорт і стиль у кожній деталі.
+        </p>
+        <div class="hero-actions">
+          <a class="hero-btn-primary" href="#" onclick="showPage('catalog'); return false;">
+            <i data-lucide="crosshair"></i>
+            Каталог
+          </a>
+          <a class="hero-btn-ghost" href="#" onclick="showProduct('kurtk-softshell'); return false;">
+            Хіти сезону
+            <i data-lucide="arrow-right" class="icon-sm"></i>
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>3</strong>
+            <span>лінійки одягу</span>
+          </div>
+          <div class="hero-stat">
+            <strong>−10%</strong>
+            <span>для ЗСУ</span>
+          </div>
+          <div class="hero-stat">
+            <strong>1–3</strong>
+            <span>дні доставка</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <i data-lucide="chevron-down" class="icon-sm"></i>
+      Гортай вниз
+    </div>
+  </section>
+
+  <div class="home-layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Каталог</div>
+      <ul class="sidebar-nav">
+        <li class="sidebar-item">
+          <button type="button" onclick="filterCategory('kurtki')">
+            <span class="item-icon"><i data-lucide="shirt"></i></span>
+            Куртки
+            <i data-lucide="chevron-right" class="chevron icon-sm"></i>
+          </button>
+        </li>
+        <li class="sidebar-item">
+          <button type="button" onclick="filterCategory('shtany')">
+            <span class="item-icon"><i data-lucide="layers"></i></span>
+            Штани
+            <i data-lucide="chevron-right" class="chevron icon-sm"></i>
+          </button>
+        </li>
+        <li class="sidebar-item">
+          <button type="button" onclick="filterCategory('futbolky')">
+            <span class="item-icon"><i data-lucide="shirt"></i></span>
+            Футболки / поло
+            <i data-lucide="chevron-right" class="chevron icon-sm"></i>
+          </button>
+        </li>
+        <li class="sidebar-item">
+          <button type="button" onclick="filterCategory('hudi')">
+            <span class="item-icon"><i data-lucide="wind"></i></span>
+            Худі
+            <i data-lucide="chevron-right" class="chevron icon-sm"></i>
+          </button>
+        </li>
+        <li class="sidebar-item">
+          <button type="button" onclick="filterCategory('aksesuary')">
+            <span class="item-icon"><i data-lucide="package"></i></span>
+            Аксесуари
+            <i data-lucide="chevron-right" class="chevron icon-sm"></i>
+          </button>
+        </li>
+        <li class="sidebar-item">
+          <button type="button" onclick="showPage('catalog')">
+            <span class="item-icon"><i data-lucide="percent"></i></span>
+            Усі товари
+            <i data-lucide="chevron-right" class="chevron icon-sm"></i>
+          </button>
+        </li>
+      </ul>
+    </aside>
+
+    <main class="home-main">
+      <div class="promo-grid" id="home-promo"></div>
+
+      <div class="section-head">
+        <h2>Частіше всього обирають</h2>
+        <a href="#" onclick="showPage('catalog'); return false;">
+          Весь каталог
+          <i data-lucide="arrow-right" class="icon-sm"></i>
+        </a>
+      </div>
+
+      <div class="products-row" id="home-products"></div>
+    </main>
+  </div>
+</div>
+
+<!-- ===== CATALOG ===== -->
+<div id="page-catalog" class="page">
+  <div class="filters-backdrop" onclick="closeCatalogFilters()" aria-hidden="true"></div>
+  <div class="catalog-layout">
+    <aside class="filter-panel" id="filter-panel">
+      <h3>Категорія</h3>
+      <label class="filter-option"><input type="radio" name="cat" value="" checked onchange="applyFilters()"> Усі</label>
+      <label class="filter-option"><input type="radio" name="cat" value="kurtki" onchange="applyFilters()"> Куртки</label>
+      <label class="filter-option"><input type="radio" name="cat" value="shtany" onchange="applyFilters()"> Штани</label>
+      <label class="filter-option"><input type="radio" name="cat" value="futbolky" onchange="applyFilters()"> Футболки</label>
+      <label class="filter-option"><input type="radio" name="cat" value="hudi" onchange="applyFilters()"> Худі</label>
+      <label class="filter-option"><input type="radio" name="cat" value="aksesuary" onchange="applyFilters()"> Аксесуари</label>
+      <h3>Розмір</h3>
+      <label class="filter-option"><input type="checkbox" value="S" class="f-size" onchange="applyFilters()"> S</label>
+      <label class="filter-option"><input type="checkbox" value="M" class="f-size" onchange="applyFilters()"> M</label>
+      <label class="filter-option"><input type="checkbox" value="L" class="f-size" onchange="applyFilters()"> L</label>
+      <label class="filter-option"><input type="checkbox" value="XL" class="f-size" onchange="applyFilters()"> XL</label>
+      <h3>Колір</h3>
+      <label class="filter-option"><input type="checkbox" value="Чорний" class="f-color" onchange="applyFilters()"> Чорний</label>
+      <label class="filter-option"><input type="checkbox" value="Олива" class="f-color" onchange="applyFilters()"> Олива</label>
+      <label class="filter-option"><input type="checkbox" value="Койот" class="f-color" onchange="applyFilters()"> Койот</label>
+      <h3>Ціна, ₴</h3>
+      <label class="filter-option"><input type="radio" name="price" value="" checked onchange="applyFilters()"> Будь-яка</label>
+      <label class="filter-option"><input type="radio" name="price" value="0-1500" onchange="applyFilters()"> до 1 500</label>
+      <label class="filter-option"><input type="radio" name="price" value="1500-3500" onchange="applyFilters()"> 1 500 – 3 500</label>
+      <label class="filter-option"><input type="radio" name="price" value="3500+" onchange="applyFilters()"> від 3 500</label>
+    </aside>
+    <div class="catalog-main">
+      <div class="catalog-toolbar">
+        <div>
+          <h1 style="font-size:28px;font-weight:800">Каталог</h1>
+          <p class="catalog-sub" id="catalog-count"></p>
+        </div>
+        <div class="catalog-toolbar-actions">
+          <button type="button" class="btn-filters-toggle" id="btn-filters-toggle" onclick="toggleCatalogFilters()" aria-expanded="false" aria-controls="filter-panel">
+            <i data-lucide="sliders-horizontal"></i>
+            Фільтри
+          </button>
+          <select class="sort-select" id="sort-select" onchange="applyFilters()">
+            <option value="default">За замовчуванням</option>
+            <option value="price-asc">Ціна: зростання</option>
+            <option value="price-desc">Ціна: спадання</option>
+            <option value="name">За назвою</option>
+          </select>
+        </div>
+      </div>
+      <div class="category-tabs" id="category-tabs"></div>
+      <div class="catalog-grid" id="catalog-grid" style="margin-top:1.25rem"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PRODUCT ===== -->
+<div id="page-product" class="page">
+  <div class="inner-page">
+    <div class="product-breadcrumb">
+      <button class="breadcrumb-back" type="button" onclick="showPage('catalog')">
+        <i data-lucide="arrow-left" class="icon-sm"></i>
+        Каталог
+      </button>
+      <span>/</span>
+      <span id="breadcrumb-name">Куртка тактична ALPHA</span>
+    </div>
+
+    <div class="product-layout">
+      <div class="product-gallery">
+        <div class="gallery-main">
+          <img id="gallery-img-main" src="https://wroom.com.ua/image/cache/webp/catalog/564533-23/564533-233/352322-111/4356-2000x2000.webp" alt="Product">
+        </div>
+        <div class="gallery-thumbs" id="gallery-thumbs"></div>
+      </div>
+
+      <div class="product-info">
+        <div class="product-availability">
+          <span class="availability-dot"></span>
+          В наявності
+        </div>
+
+        <h1 class="product-title" id="product-title">Товар</h1>
+
+        <div class="product-price-main" id="product-price-display">
+          <span>4 490 ₴</span>
+        </div>
+
+        <div class="option-group">
+          <div class="option-label">Оберіть розмір</div>
+          <div class="size-grid">
+            <button class="size-btn" type="button" onclick="selectSize(this)">XS</button>
+            <button class="size-btn active" type="button" onclick="selectSize(this)">S</button>
+            <button class="size-btn" type="button" onclick="selectSize(this)">M</button>
+            <button class="size-btn" type="button" onclick="selectSize(this)">L</button>
+            <button class="size-btn" type="button" onclick="selectSize(this)">XL</button>
+            <button class="size-btn" type="button" onclick="selectSize(this)">XXL</button>
+          </div>
+        </div>
+
+        <div class="option-group">
+          <div class="option-label">Колір</div>
+          <div class="color-grid">
+            <div class="color-swatch active" style="background:#5c6b3a" onclick="selectColor(this,'Олива')"></div>
+            <div class="color-swatch" style="background:#8a7a62" onclick="selectColor(this,'Койот')"></div>
+            <div class="color-swatch" style="background:#1a1a18" onclick="selectColor(this,'Чорний')"></div>
+          </div>
+          <div class="color-label" id="color-label">Олива</div>
+        </div>
+
+        <div class="product-desc-block" id="product-description"></div>
+
+        <div class="cta-row">
+          <button class="btn-buy-now" type="button" onclick="buyNow()">Купити</button>
+          <button class="btn-add-cart" type="button" onclick="addToCartFromProduct()">В кошик</button>
+          <button class="btn-wishlist" type="button" aria-label="В обране">
+            <i data-lucide="heart"></i>
+          </button>
+        </div>
+
+        <div class="military-banner">
+          <div class="banner-icon"><i data-lucide="shield"></i></div>
+          <p>
+            <strong>−10% для силових структур</strong>
+            Покажіть посвідчення при отриманні або напишіть нам у Direct
+          </p>
+        </div>
+
+        <div class="product-meta" id="product-meta"></div>
+      </div>
+    </div>
+
+    <section class="similar-section inner-page" style="padding-top:0">
+      <h2>Схожі товари</h2>
+      <div class="similar-grid" id="similar-products"></div>
+    </section>
+  </div>
+</div>
+
+<!-- ===== CART ===== -->
+<div id="page-cart" class="page">
+  <div class="cart-layout">
+    <div>
+      <h1 style="font-size:28px;font-weight:800;margin-bottom:1.25rem">Кошик</h1>
+      <div id="cart-items-list"></div>
+      <div class="cart-empty" id="cart-empty">Кошик порожній. <a href="#" onclick="showPage('catalog');return false" style="color:var(--olive);font-weight:600">Перейти в каталог</a></div>
+    </div>
+    <div class="checkout-card">
+      <h2>Оформлення замовлення</h2>
+      <form id="checkout-form" onsubmit="submitOrder(event)">
+        <div class="form-field">
+          <label for="order-name">Ім'я</label>
+          <input type="text" id="order-name" required placeholder="Ваше ім'я">
+        </div>
+        <div class="form-field">
+          <label for="order-phone">Телефон</label>
+          <input type="tel" id="order-phone" required placeholder="+38 (0__) ___-__-__">
+        </div>
+        <div class="form-field">
+          <label for="order-city">Місто</label>
+          <input type="text" id="order-city" required placeholder="Київ">
+        </div>
+        <div class="form-field">
+          <label for="order-np">Нова Пошта</label>
+          <input type="text" id="order-np" required placeholder="Відділення №1">
+        </div>
+        <div class="form-field">
+          <label for="order-comment">Коментар</label>
+          <textarea id="order-comment" placeholder="Розмір, колір, побажання…"></textarea>
+        </div>
+        <div class="cart-total">
+          <span>Разом</span>
+          <span id="cart-total-sum">0 ₴</span>
+        </div>
+        <button type="submit" class="btn-checkout">Оформити замовлення</button>
+      </form>
+      <div class="order-success" id="order-success">
+        <strong>Дякуємо за замовлення!</strong>
+        <p style="margin-top:8px;font-size:13px;color:var(--ink-soft)">Ми зв'яжемося з вами найближчим часом.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<div id="page-about" class="page">
+  <div class="static-page">
+    <h1>Про нас</h1>
+    <p><strong>13PM</strong> — український бренд тактичного одягу власного виробництва. Ми створюємо речі для тих, хто діє сьогодні, готується до завтра і тримає форму завжди.</p>
+    <div class="info-cards">
+      <div class="info-card"><strong>Власне виробництво</strong><span>Контроль якості на кожному етапі</span></div>
+      <div class="info-card"><strong>Тактичний дизайн</strong><span>Функціональність без компромісів</span></div>
+      <div class="info-card"><strong>Підтримка ЗСУ</strong><span>−10% для силових структур</span></div>
+    </div>
+    <p>Лінійки ALPHA, BRAVO та DELTA — куртки, штани, поло, аксесуари для польових умов і повсякденного носіння.</p>
+  </div>
+</div>
+
+<!-- ===== DELIVERY ===== -->
+<div id="page-delivery" class="page">
+  <div class="static-page">
+    <h1>Доставка і оплата</h1>
+    <ul>
+      <li><strong>Доставка:</strong> Нова Пошта по всій Україні, 1–3 робочі дні.</li>
+      <li><strong>Оплата:</strong> накладений платіж або передоплата на картку (за домовленістю).</li>
+      <li><strong>Вартість доставки:</strong> за тарифами перевізника.</li>
+      <li><strong>Повернення:</strong> 14 днів, якщо товар не був у використанні.</li>
+    </ul>
+    <p>Після оформлення замовлення менеджер підтвердить наявність і надішле реквізити для оплати.</p>
+  </div>
+</div>
+
+<!-- ===== CONTACTS ===== -->
+<div id="page-contacts" class="page">
+  <div class="static-page">
+    <h1>Контакти</h1>
+    <p><strong>Телефон:</strong> <a href="tel:+380000000000" style="color:var(--olive)">+38 (000) 000-00-00</a></p>
+    <p><strong>Instagram:</strong> @13pm.tactical</p>
+    <p><strong>Графік:</strong> Пн–Сб, 10:00–19:00</p>
+    <p>Напишіть нам у Direct або зателефонуйте — допоможемо з розміром і підбором комплекту.</p>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <a class="footer-logo" href="#" onclick="showPage('home');return false">
+      <img src="13pm.svg" alt="13PM">
+    </a>
+    <ul class="footer-nav">
+      <li><a href="#" onclick="showPage('home');return false">Головна</a></li>
+      <li><a href="#" onclick="showPage('catalog');return false">Каталог</a></li>
+      <li><a href="#" onclick="showPage('about');return false">Про нас</a></li>
+      <li><a href="#" onclick="showPage('delivery');return false">Доставка</a></li>
+      <li><a href="#" onclick="showPage('contacts');return false">Контакти</a></li>
+    </ul>
+    <div style="text-align:right;font-size:13px">
+      <a href="tel:+380000000000" style="color:#9cb87a;text-decoration:none;font-weight:600">+38 (000) 000-00-00</a>
+    </div>
+  </div>
+  <p class="footer-copy">© 2026 13PM Tactical Clothing · Україна</p>
+</footer>
+
+<script>
+function media(path) {
+  return encodeURI(path);
+}
+
+const PRODUCTS = [
+  {
+    id: 'kurtk-softshell',
+    category: 'kurtki',
+    categoryLabel: 'Куртки',
+    line: 'ALPHA Line',
+    title: 'Куртка тактична Softshell',
+    price: 4490,
+    oldPrice: 4990,
+    discount: 10,
+    img: 'tovar1/IMAGE 2026-05-25 22:04:07.jpg',
+    images: [
+      'tovar1/IMAGE 2026-05-25 22:04:07.jpg',
+      'tovar1/IMAGE 2026-05-25 22:04:09.jpg',
+      'tovar1/IMAGE 2026-05-25 22:04:13.jpg'
+    ],
+    colors: [{ name: 'Чорний', hex: '#1a1a18' }],
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    description: 'Утеплена тактична куртка з капюшоном. Softshell та ripstop, посилені плечі та лікті, кишені під магазини та дрібниці.',
+    specs: { 'Матеріал': 'Softshell / Ripstop', 'Виробництво': 'Україна', 'Сезон': 'Осінь–зима' }
+  },
+  {
+    id: 'shtany-cargo',
+    category: 'shtany',
+    categoryLabel: 'Штани',
+    line: 'BRAVO Line',
+    title: 'Штани тактичні Cargo',
+    price: 2890,
+    oldPrice: 3290,
+    discount: 12,
+    img: 'tovar2/IMAGE 2026-05-25 22:04:49.jpg',
+    images: [
+      'tovar2/IMAGE 2026-05-25 22:04:49.jpg',
+      'tovar2/IMAGE 2026-05-25 22:04:47.jpg',
+      'tovar2/IMAGE 2026-05-25 22:04:45.jpg'
+    ],
+    colors: [{ name: 'Чорний', hex: '#1a1a18' }, { name: 'Олива', hex: '#4a5c32' }],
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    description: 'Міцні штани cargo з посиленими колінами, кишенями на стегнах і регульованими манжетами.',
+    specs: { 'Матеріал': 'Ripstop', 'Виробництво': 'Україна', 'Кишені': '6+' }
+  },
+  {
+    id: 'polo-tactical',
+    category: 'futbolky',
+    categoryLabel: 'Футболки',
+    line: 'DELTA Line',
+    title: 'Поло тактичне',
+    price: 1290,
+    oldPrice: null,
+    discount: 0,
+    img: 'tovar3/IMAGE 2026-05-25 22:05:00.jpg',
+    images: [
+      'tovar3/IMAGE 2026-05-25 22:05:00.jpg',
+      'tovar3/IMAGE 2026-05-25 22:05:02.jpg'
+    ],
+    colors: [{ name: 'Чорний', hex: '#1a1a18' }],
+    sizes: ['S', 'M', 'L', 'XL'],
+    description: 'Легке поло з міцної тканини, посилені плечі, липучки для патчів. Для польових умов і міста.',
+    specs: { 'Матеріал': 'Поліестер / бавовна', 'Виробництво': 'Україна' }
+  },
+  {
+    id: 'remen-cobra',
+    category: 'aksesuary',
+    categoryLabel: 'Аксесуари',
+    line: '13PM Gear',
+    title: 'Ремінь тактичний Cobra',
+    price: 890,
+    oldPrice: 990,
+    discount: 10,
+    img: 'tovar4/IMAGE 2026-05-25 22:05:17.jpg',
+    images: [
+      'tovar4/IMAGE 2026-05-25 22:05:17.jpg',
+      'tovar4/IMAGE 2026-05-25 22:05:16.jpg',
+      'tovar4/IMAGE 2026-05-25 22:05:13.jpg'
+    ],
+    colors: [
+      { name: 'Чорний', hex: '#1a1a18' },
+      { name: 'Койот', hex: '#8a7a62' },
+      { name: 'Олива', hex: '#5c6b3a' }
+    ],
+    sizes: ['S', 'M', 'L'],
+    description: 'Ремінь з фастексом Cobra, міцна стропа, три кольори на вибір.',
+    specs: { 'Матеріал': 'Нейлон', 'Фурнітура': 'Cobra buckle' }
+  },
+  {
+    id: 'hudi-tactical',
+    category: 'hudi',
+    categoryLabel: 'Худі',
+    line: 'ALPHA Line',
+    title: 'Худі тактичне утеплене',
+    price: 2190,
+    oldPrice: null,
+    discount: 0,
+    img: 'tovar1/IMAGE 2026-05-25 22:04:09.jpg',
+    images: ['tovar1/IMAGE 2026-05-25 22:04:09.jpg', 'tovar1/IMAGE 2026-05-25 22:04:13.jpg'],
+    colors: [{ name: 'Чорний', hex: '#1a1a18' }],
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    description: 'Тепле худі з капюшоном у тактичному стилі, зручний крій під бронежилет.',
+    specs: { 'Матеріал': 'Фліс / бавовна', 'Виробництво': 'Україна' }
+  }
+];
+
+const CATEGORIES = [
+  { id: '', label: 'Усі' },
+  { id: 'kurtki', label: 'Куртки' },
+  { id: 'shtany', label: 'Штани' },
+  { id: 'futbolky', label: 'Футболки' },
+  { id: 'hudi', label: 'Худі' },
+  { id: 'aksesuary', label: 'Аксесуари' }
+];
+
+let cart = JSON.parse(localStorage.getItem('13pm-cart') || '[]');
+let currentProductId = null;
+let searchQuery = '';
+
+function formatPrice(n) {
+  return n.toLocaleString('uk-UA') + ' ₴';
+}
+
+function getProduct(id) {
+  return PRODUCTS.find(p => p.id === id);
+}
+
+function initIcons() {
+  if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+function closeCatalogFilters() {
+  const page = document.getElementById('page-catalog');
+  const btn = document.getElementById('btn-filters-toggle');
+  if (page) page.classList.remove('filters-open');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+
+function toggleCatalogFilters() {
+  const page = document.getElementById('page-catalog');
+  const btn = document.getElementById('btn-filters-toggle');
+  if (!page) return;
+  const open = page.classList.toggle('filters-open');
+  if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  document.body.style.overflow = open && window.innerWidth <= 900 ? 'hidden' : '';
+  initIcons();
+}
+
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const el = document.getElementById('page-' + name);
+  if (el) el.classList.add('active');
+  closeCatalogFilters();
+  window.scrollTo(0, 0);
+  if (name === 'cart') renderCart();
+  if (name === 'catalog') applyFilters();
+  initIcons();
+}
+
+function renderProductCard(p) {
+  const disc = p.discount ? `<span class="discount-badge">−${p.discount}%</span>` : '';
+  const old = p.oldPrice ? `<span class="old">${formatPrice(p.oldPrice)}</span>` : '';
+  return `
+    <article class="shop-card" onclick="showProduct('${p.id}')">
+      <div class="shop-card-img">
+        ${disc}
+        <img src="${media(p.img)}" alt="${p.title}">
+      </div>
+      <div class="shop-card-body">
+        <div class="shop-card-line">${p.line}</div>
+        <div class="shop-card-name">${p.title}</div>
+        <div class="shop-card-price">${formatPrice(p.price)} ${old}</div>
+      </div>
+    </article>`;
+}
+
+function renderHome() {
+  const promo = document.getElementById('home-promo');
+  const homeProducts = document.getElementById('home-products');
+  if (promo) {
+    promo.innerHTML = PRODUCTS.slice(0, 4).map(p => `
+      <div class="promo-card" onclick="showProduct('${p.id}')">
+        <img src="${media(p.img)}" alt="">
+        <div class="promo-card-overlay">
+          <h3>${p.title}</h3>
+          <span>${p.categoryLabel}</span>
+        </div>
+      </div>`).join('');
+  }
+  if (homeProducts) {
+    homeProducts.innerHTML = PRODUCTS.map(renderProductCard).join('');
+  }
+}
+
+function renderCategoryTabs() {
+  const tabs = document.getElementById('category-tabs');
+  if (!tabs) return;
+  tabs.innerHTML = CATEGORIES.map(c => `
+    <button class="filter-chip ${!c.id ? 'active' : ''}" type="button" data-cat="${c.id}" onclick="setCategoryTab(this,'${c.id}')">${c.label}</button>
+  `).join('');
+}
+
+function setCategoryTab(btn, cat) {
+  document.querySelectorAll('#category-tabs .filter-chip').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const radio = document.querySelector(`input[name="cat"][value="${cat}"]`);
+  if (radio) radio.checked = true;
+  applyFilters();
+}
+
+function filterCategory(cat) {
+  showPage('catalog');
+  const radio = document.querySelector(`input[name="cat"][value="${cat}"]`);
+  if (radio) radio.checked = true;
+  document.querySelectorAll('#category-tabs .filter-chip').forEach(b => {
+    b.classList.toggle('active', b.dataset.cat === cat);
+  });
+  applyFilters();
+  closeCatalogFilters();
+}
+
+function getFilteredProducts() {
+  const cat = document.querySelector('input[name="cat"]:checked')?.value || '';
+  const priceRange = document.querySelector('input[name="price"]:checked')?.value || '';
+  const sizes = [...document.querySelectorAll('.f-size:checked')].map(el => el.value);
+  const colors = [...document.querySelectorAll('.f-color:checked')].map(el => el.value);
+  const sort = document.getElementById('sort-select')?.value || 'default';
+
+  let list = PRODUCTS.filter(p => {
+    if (cat && p.category !== cat) return false;
+    if (searchQuery && !p.title.toLowerCase().includes(searchQuery.toLowerCase())) return false;
+    if (sizes.length && !sizes.some(s => p.sizes.includes(s))) return false;
+    if (colors.length && !colors.some(c => p.colors.some(pc => pc.name === c))) return false;
+    if (priceRange === '0-1500' && p.price > 1500) return false;
+    if (priceRange === '1500-3500' && (p.price < 1500 || p.price > 3500)) return false;
+    if (priceRange === '3500+' && p.price < 3500) return false;
+    return true;
+  });
+
+  if (sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+  else if (sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+  else if (sort === 'name') list.sort((a, b) => a.title.localeCompare(b.title, 'uk'));
+
+  return list;
+}
+
+function applyFilters() {
+  const list = getFilteredProducts();
+  const grid = document.getElementById('catalog-grid');
+  const count = document.getElementById('catalog-count');
+  if (count) count.textContent = `${list.length} товарів`;
+  if (grid) {
+    grid.innerHTML = list.length
+      ? list.map(renderProductCard).join('')
+      : '<p style="color:var(--muted);padding:2rem">Нічого не знайдено. Спробуйте змінити фільтри.</p>';
+  }
+  if (window.innerWidth <= 900) closeCatalogFilters();
+  initIcons();
+}
+
+function handleSearch(q) {
+  searchQuery = q.trim();
+  const onCatalog = document.getElementById('page-catalog').classList.contains('active');
+  if (!onCatalog && searchQuery) showPage('catalog');
+  applyFilters();
+}
+
+function renderThumbs(images, activeSrc) {
+  const wrap = document.getElementById('gallery-thumbs');
+  wrap.innerHTML = images.map(src => {
+    const enc = media(src);
+    const active = src === activeSrc ? 'active' : '';
+    return `<div class="gallery-thumb ${active}" data-src="${enc}" onclick="switchThumbFromEl(this)">
+      <img src="${enc}" alt="">
+    </div>`;
+  }).join('');
+}
+
+function switchThumbFromEl(el) {
+  switchThumb(el, el.dataset.src);
+}
+
+function showProduct(id) {
+  const p = getProduct(id);
+  if (!p) return;
+  currentProductId = id;
+
+  document.getElementById('product-title').textContent = p.title;
+  document.getElementById('breadcrumb-name').textContent = p.title;
+  document.getElementById('gallery-img-main').src = media(p.img);
+  document.getElementById('product-description').textContent = p.description;
+
+  const priceEl = document.getElementById('product-price-display');
+  if (p.oldPrice) {
+    priceEl.innerHTML = `<span class="sale-price">${formatPrice(p.price)}</span><span class="original">${formatPrice(p.oldPrice)}</span><span class="pct">−${p.discount}%</span>`;
+  } else {
+    priceEl.innerHTML = `<span>${formatPrice(p.price)}</span>`;
+  }
+
+  document.getElementById('product-meta').innerHTML = Object.entries({ ...p.specs, 'Категорія': p.categoryLabel, 'Доставка': '1–3 дні', 'Повернення': '14 днів' })
+    .map(([k, v]) => `<div class="meta-row"><span class="meta-key">${k}</span><span class="meta-val">${v}</span></div>`).join('');
+
+  const sizeGrid = document.querySelector('.size-grid');
+  sizeGrid.innerHTML = p.sizes.map((s, i) =>
+    `<button class="size-btn ${i === 1 ? 'active' : ''}" type="button" onclick="selectSize(this)">${s}</button>`
+  ).join('');
+
+  const colorGrid = document.querySelector('.color-grid');
+  colorGrid.innerHTML = p.colors.map((c, i) =>
+    `<div class="color-swatch ${i === 0 ? 'active' : ''}" style="background:${c.hex}" onclick="selectColor(this,'${c.name}')"></div>`
+  ).join('');
+  document.getElementById('color-label').textContent = p.colors[0].name;
+
+  renderThumbs(p.images, p.img);
+
+  const similar = PRODUCTS.filter(x => x.id !== id && (x.category === p.category || x.line === p.line)).slice(0, 4);
+  const similarEl = document.getElementById('similar-products');
+  similarEl.innerHTML = (similar.length ? similar : PRODUCTS.filter(x => x.id !== id).slice(0, 4))
+    .map(renderProductCard).join('');
+
+  showPage('product');
+}
+
+function getSelectedOptions() {
+  const size = document.querySelector('.size-btn.active')?.textContent || 'M';
+  const color = document.getElementById('color-label')?.textContent || '';
+  return { size, color };
+}
+
+function addToCartFromProduct() {
+  const p = getProduct(currentProductId);
+  if (!p) return;
+  const opts = getSelectedOptions();
+  cart.push({ id: p.id, title: p.title, price: p.price, img: p.img, size: opts.size, color: opts.color, qty: 1 });
+  saveCart();
+  flashBtn('.btn-add-cart', 'Додано');
+}
+
+function buyNow() {
+  addToCartFromProduct();
+  showPage('cart');
+}
+
+function saveCart() {
+  localStorage.setItem('13pm-cart', JSON.stringify(cart));
+  updateCartBadge();
+}
+
+function updateCartBadge() {
+  const n = cart.reduce((s, i) => s + (i.qty || 1), 0);
+  document.querySelectorAll('.cart-count').forEach(el => { el.textContent = n; });
+}
+
+function renderCart() {
+  const list = document.getElementById('cart-items-list');
+  const empty = document.getElementById('cart-empty');
+  const totalEl = document.getElementById('cart-total-sum');
+  let total = 0;
+
+  if (!cart.length) {
+    list.innerHTML = '';
+    empty.style.display = 'block';
+    totalEl.textContent = '0 ₴';
+    return;
+  }
+
+  empty.style.display = 'none';
+  list.innerHTML = cart.map((item, idx) => {
+    total += item.price * (item.qty || 1);
+    return `
+      <div class="cart-item">
+        <img src="${media(item.img)}" alt="">
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.title}</div>
+          <div class="cart-item-meta">${item.size} · ${item.color} · ${formatPrice(item.price)}</div>
+        </div>
+        <button class="cart-item-remove" type="button" onclick="removeFromCart(${idx})" aria-label="Видалити">
+          <i data-lucide="trash-2" class="icon-sm"></i>
+        </button>
+      </div>`;
+  }).join('');
+  totalEl.textContent = formatPrice(total);
+  initIcons();
+}
+
+function removeFromCart(idx) {
+  cart.splice(idx, 1);
+  saveCart();
+  renderCart();
+}
+
+function submitOrder(e) {
+  e.preventDefault();
+  if (!cart.length) return alert('Додайте товари в кошик');
+  document.getElementById('order-success').classList.add('visible');
+  document.getElementById('checkout-form').style.display = 'none';
+  cart = [];
+  saveCart();
+  setTimeout(() => {
+    document.getElementById('order-success').classList.remove('visible');
+    document.getElementById('checkout-form').style.display = 'block';
+    document.getElementById('checkout-form').reset();
+    renderCart();
+  }, 4000);
+}
+
+function selectSize(btn) {
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function selectColor(swatch, name) {
+  document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+  swatch.classList.add('active');
+  document.getElementById('color-label').textContent = name;
+}
+
+function switchThumb(thumb, imgSrc) {
+  document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+  thumb.classList.add('active');
+  document.getElementById('gallery-img-main').src = imgSrc;
+}
+
+function flashBtn(sel, text) {
+  const btn = document.querySelector(sel);
+  if (!btn) return;
+  const orig = btn.textContent;
+  btn.textContent = text;
+  setTimeout(() => { btn.textContent = orig; }, 1600);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderHome();
+  renderCategoryTabs();
+  applyFilters();
+  updateCartBadge();
+  initIcons();
+});
+</script>
+
+</body>
+</html>
